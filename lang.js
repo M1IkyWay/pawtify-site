@@ -1,14 +1,15 @@
-// English or Ukrainian: the visitor's last choice, else the browser's language.
-// Both languages are in every page, so with scripts off both stay visible.
+// English by default, like the App Store listing. The switch in the top-right corner
+// changes the language and the choice is remembered. With scripts off the page stays in English.
 (function () {
   var root = document.documentElement;
   var saved = null;
   try { saved = localStorage.getItem("lang"); } catch (e) {}
-  var lang = saved || ((navigator.language || "").toLowerCase().indexOf("uk") === 0 ? "uk" : "en");
+  var lang = saved === "uk" ? "uk" : "en";
 
   function apply(next) {
     lang = next;
     root.setAttribute("data-lang", next);
+    root.setAttribute("lang", next);
     document.querySelectorAll(".lang button").forEach(function (button) {
       button.setAttribute("aria-pressed", String(button.dataset.lang === next));
     });
