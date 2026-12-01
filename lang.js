@@ -1,10 +1,11 @@
 // English by default, like the App Store listing. The switch in the top-right corner
-// changes the language and the choice is remembered. With scripts off the page stays in English.
+// (EN, UA, DE, FR, IT, ES) changes the language and the choice is remembered. With scripts off the page stays in English.
 (function () {
   var root = document.documentElement;
   var saved = null;
   try { saved = localStorage.getItem("lang"); } catch (e) {}
-  var lang = saved === "uk" ? "uk" : "en";
+  var known = ["en", "uk", "de", "fr", "it", "es"];
+  var lang = known.indexOf(saved) >= 0 ? saved : "en";
 
   function apply(next) {
     lang = next;
