@@ -1,4 +1,4 @@
-/* Mail Pets site. Colours come from the app icon: the sky-blue tile and the orange cat. */
+/* Pawtify site. Colours come from the app icon: the sky-blue tile and the orange cat. */
 :root {
   color-scheme: light dark;
   --sky-1: #9ad4ff;
@@ -171,3 +171,8 @@ footer a { color: var(--muted); }
   .bar nav { display: none; }
   .hero { padding-top: 48px; }
 }
+.hero .eyebrow {
+  margin: 22px auto 0; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--cat);
+}
+.hero .eyebrow + div h1, .hero .eyebrow ~ div h1 { margin-top: 8px; }
