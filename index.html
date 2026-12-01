@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mail Pets: a sleepy pet for every mailbox</title>
+<meta name="description" content="A macOS app that gives each of your mailboxes a sleeping pet. It wakes up when a letter arrives. No server, no tracking.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-inner">
+    <a class="brand" href="index.html"><img src="img/icon.png" alt="">Mail Pets</a>
+    <nav>
+      <a href="index.html" aria-current="page"><span lang="en">Support</span><span lang="uk">Підтримка</span></a>
+      <a href="privacy.html"><span lang="en">Privacy</span><span lang="uk">Приватність</span></a>
+      <a href="terms.html"><span lang="en">Terms</span><span lang="uk">Умови</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="uk">UA</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="img/icon.png" alt="Mail Pets icon: an orange cat peeking out of an envelope">
+  <div lang="en">
+    <h1>A sleepy pet for every mailbox</h1>
+    <p>Each of your mailboxes gets a little pet on your Mac. It naps while all is quiet and wakes up when a letter arrives.</p>
+  </div>
+  <div lang="uk">
+    <h1>Сонний улюбленець для кожної скриньки</h1>
+    <p>Кожна твоя скринька отримує маленького улюбленця на Mac. Поки тихо, він дрімає, а коли приходить лист, прокидається.</p>
+  </div>
+  <ul class="promises" lang="en">
+    <li>No server</li><li>Passwords stay in your Keychain</li><li>No tracking</li>
+  </ul>
+  <ul class="promises" lang="uk">
+    <li>Без сервера</li><li>Паролі лише в Keychain</li><li>Без стеження</li>
+  </ul>
+</section>
+
+<main>
+  <div class="features" lang="en">
+    <div class="card"><div class="emoji">🐱</div><h3>Pets that keep watch</h3>
+      <p>A cat, an owl, a fox, a frog or a ghost for each Gmail or iCloud mailbox, in your colours.</p></div>
+    <div class="card"><div class="emoji">🔢</div><h3>Codes, one click away</h3>
+      <p>A sign-in code in a new letter pops up in a card with a Copy button. Codes never touch the disk.</p></div>
+    <div class="card"><div class="emoji">📬</div><h3>A quick look at every inbox</h3>
+      <p>See what arrived in all your mailboxes in one window: read, reply, archive. No browser tabs.</p></div>
+    <div class="card"><div class="emoji">🧩</div><h3>Widgets</h3>
+      <p>Put a mailbox's pet on your desktop or in Notification Centre, with its unread count.</p></div>
+  </div>
+  <div class="features" lang="uk">
+    <div class="card"><div class="emoji">🐱</div><h3>Улюбленці на варті</h3>
+      <p>Кіт, сова, лис, жаба чи привид для кожної скриньки Gmail або iCloud, у твоїх кольорах.</p></div>
+    <div class="card"><div class="emoji">🔢</div><h3>Коди в один клік</h3>
+      <p>Код входу з нового листа з'являється в картці з кнопкою «Скопіювати». На диск коди не потрапляють.</p></div>
+    <div class="card"><div class="emoji">📬</div><h3>Усі скриньки в одному вікні</h3>
+      <p>Глянь, що прийшло в усі скриньки разом: прочитай, відповідай, архівуй. Без вкладок у браузері.</p></div>
+    <div class="card"><div class="emoji">🧩</div><h3>Віджети</h3>
+      <p>Улюбленець скриньки на робочому столі чи в Центрі сповіщень, разом із кількістю непрочитаних.</p></div>
+  </div>
+
+  <div class="narrow">
+    <section lang="en">
+      <h2>Common questions</h2>
+      <details><summary>Why an app password, not my normal password?</summary>
+        <p>Gmail and iCloud do not let apps sign in with your main password. An app password is a separate 16-letter key.
+        It only reads and sends mail, does not reveal your main password, and you can revoke it at any time on your Google or Apple account page.</p></details>
+      <details><summary>Gmail says app passwords are not available.</summary>
+        <p>App passwords appear only when 2-Step Verification is on. Turn it on in the Security section of your Google account,
+        then come back to the app password step. The setup wizard in Mail Pets walks you through both.</p></details>
+      <details><summary>My pet has crosses for eyes.</summary>
+        <p>The mail server did not accept the password, usually because the app password was revoked or mistyped.
+        Open the mailbox's settings, create a new app password and paste it in.</p></details>
+      <details><summary>Where is my data?</summary>
+        <p>Only on your Mac. There is no Mail Pets server, so there is nowhere else for it to be.
+        The <a href="privacy.html">privacy policy</a> lists exactly what is stored and where.</p></details>
+      <details><summary>How do I remove Mail Pets completely?</summary>
+        <p>Remove each mailbox in Settings (that also deletes its password from the Keychain), then move the app to the Bin.</p></details>
+    </section>
+    <section lang="uk">
+      <h2>Часті питання</h2>
+      <details><summary>Чому пароль застосунку, а не мій звичайний пароль?</summary>
+        <p>Gmail та iCloud не пускають застосунки за основним паролем. Пароль застосунку — окремий ключ із 16 літер.
+        Він дає лише читати й надсилати пошту, не розкриває основного пароля, і його можна будь-коли відкликати на сторінці облікового запису Google чи Apple.</p></details>
+      <details><summary>Gmail пише, що паролі застосунків недоступні.</summary>
+        <p>Паролі застосунків з'являються лише з увімкненою двоетапною перевіркою. Увімкни її в розділі «Безпека» облікового запису Google
+        і повернися до кроку з паролем. Майстер у Mail Pets проведе через обидва кроки.</p></details>
+      <details><summary>У мого улюбленця хрестики замість очей.</summary>
+        <p>Поштовий сервер не прийняв пароль. Найчастіше пароль застосунку відкликали або ввели з помилкою.
+        Відкрий налаштування скриньки, створи новий пароль застосунку і встав його.</p></details>
+      <details><summary>Де мої дані?</summary>
+        <p>Лише на твоєму Mac. Сервера в Mail Pets немає, тож більше їм бути ніде.
+        Що саме зберігається і де, описано в <a href="privacy.html">політиці приватності</a>.</p></details>
+      <details><summary>Як повністю прибрати Mail Pets?</summary>
+        <p>Видали кожну скриньку в налаштуваннях, тоді з Keychain зітреться і її пароль. Потім перетягни застосунок у Кошик.</p></details>
+    </section>
+
+    <section class="contact" lang="en">
+      <h2>Need a hand?</h2>
+      <p>Something broken, or an idea for a new pet? Please mention your macOS version and whether it is Gmail or iCloud.</p>
+      <a class="button" href="mailto:i.am.molokova@gmail.com?subject=Mail%20Pets">Write to support</a>
+    </section>
+    <section class="contact" lang="uk">
+      <h2>Потрібна допомога?</h2>
+      <p>Щось не працює чи є ідея нового улюбленця? Вкажи версію macOS і пошту, з якою проблема: Gmail чи iCloud.</p>
+      <a class="button" href="mailto:i.am.molokova@gmail.com?subject=Mail%20Pets">Написати в підтримку</a>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="inner">
+    <span>© 2026 Mail Pets</span>
+    <nav>
+      <a href="privacy.html"><span lang="en">Privacy</span><span lang="uk">Приватність</span></a>
+      <a href="terms.html"><span lang="en">Terms</span><span lang="uk">Умови</span></a>
+      <a href="mailto:i.am.molokova@gmail.com">i.am.molokova@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

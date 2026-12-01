@@ -1,0 +1,173 @@
+/* Mail Pets site. Colours come from the app icon: the sky-blue tile and the orange cat. */
+:root {
+  color-scheme: light dark;
+  --sky-1: #9ad4ff;
+  --sky-2: #4a8ff2;
+  --cat: #f29445;
+  --cheek: #f6a7a0;
+  --text: #1c2433;
+  --muted: #5d6779;
+  --bg: #f6f9fe;
+  --card: #ffffff;
+  --line: #e2e8f2;
+  --link: #2f74e0;
+  --shadow: 0 1px 2px rgba(28, 36, 51, .05), 0 8px 28px rgba(28, 36, 51, .07);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #eef2f8;
+    --muted: #a3adbd;
+    --bg: #0f1520;
+    --card: #182131;
+    --line: #263247;
+    --link: #79b0ff;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 28px rgba(0, 0, 0, .35);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* Top bar */
+.bar {
+  position: sticky; top: 0; z-index: 10;
+  backdrop-filter: saturate(1.6) blur(14px);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  border-bottom: 1px solid var(--line);
+}
+.bar-inner {
+  max-width: 880px; margin: 0 auto; padding: 12px 24px;
+  display: flex; align-items: center; gap: 24px;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; color: var(--text); text-decoration: none; margin-right: auto;
+}
+.brand img { width: 30px; height: 30px; }
+.bar nav { display: flex; gap: 20px; font-size: 15px; }
+.bar nav a { color: var(--muted); text-decoration: none; }
+.bar nav a[aria-current] { color: var(--text); font-weight: 600; }
+.bar nav a:hover { color: var(--text); }
+
+.lang {
+  display: inline-flex; padding: 3px; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--line);
+}
+.lang button {
+  font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .02em;
+  border: 0; background: none; color: var(--muted);
+  padding: 4px 11px; border-radius: 999px; cursor: pointer;
+}
+.lang button[aria-pressed="true"] { background: var(--sky-2); color: #fff; }
+
+/* Both languages are in the page; the script hides the one not chosen. Without it, both show. */
+html[data-lang="en"] [lang="uk"]:not(html),
+html[data-lang="uk"] [lang="en"]:not(html) { display: none; }
+
+/* Hero */
+.hero {
+  text-align: center; padding: 72px 24px 56px;
+  background:
+    radial-gradient(1200px 380px at 50% -40px, color-mix(in srgb, var(--sky-1) 55%, transparent), transparent 70%);
+}
+.hero img {
+  width: 148px; height: 148px;
+  filter: drop-shadow(0 18px 30px rgba(74, 143, 242, .35));
+  animation: bob 5s ease-in-out infinite;
+}
+@keyframes bob { 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .hero img { animation: none; } }
+.hero h1 { font-size: clamp(36px, 6vw, 52px); line-height: 1.1; margin: 18px 0 12px; letter-spacing: -.02em; }
+.hero p { font-size: 20px; color: var(--muted); max-width: 540px; margin: 0 auto; }
+.promises {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  list-style: none; padding: 0; margin: 28px 0 0;
+}
+.promises li {
+  font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.promises li::before { content: "●"; color: var(--cat); margin-right: 8px; font-size: 10px; vertical-align: 2px; }
+
+main { max-width: 880px; margin: 0 auto; padding: 0 24px 96px; }
+.narrow { max-width: 680px; }
+
+/* Feature cards */
+.features {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 16px; margin: 8px 0 64px;
+}
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  padding: 22px 22px 20px; box-shadow: var(--shadow);
+}
+.card .emoji { font-size: 28px; line-height: 1; }
+.card h3 { font-size: 17px; margin: 12px 0 6px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+h2 { font-size: 26px; letter-spacing: -.01em; margin: 56px 0 16px; }
+h2 + p { margin-top: 0; }
+p, li { margin: 0 0 12px; }
+
+/* FAQ */
+details {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  margin-bottom: 10px; padding: 0 20px;
+}
+summary {
+  cursor: pointer; list-style: none; font-weight: 600; padding: 16px 0;
+  display: flex; justify-content: space-between; gap: 16px;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--muted); font-weight: 400; font-size: 22px; line-height: 1; }
+details[open] summary::after { content: "–"; }
+details p { color: var(--muted); padding-bottom: 6px; }
+
+.contact {
+  margin-top: 56px; padding: 28px; border-radius: 20px; text-align: center;
+  background: linear-gradient(135deg, var(--sky-1), var(--sky-2)); color: #fff;
+}
+.contact h2 { margin: 0 0 8px; color: #fff; }
+.contact p { margin: 0 auto 18px; max-width: 480px; opacity: .92; }
+.contact a.button {
+  display: inline-block; background: #fff; color: #1f5fc4; font-weight: 700;
+  padding: 11px 22px; border-radius: 999px; text-decoration: none;
+}
+
+/* Legal pages */
+.doc h1 { font-size: 38px; letter-spacing: -.02em; margin: 56px 0 4px; }
+.doc .updated { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+.doc .lead {
+  font-size: 19px; padding: 18px 22px; border-radius: 14px; margin-bottom: 8px;
+  background: color-mix(in srgb, var(--sky-1) 22%, var(--card)); border: 1px solid var(--line);
+}
+.doc h2 { font-size: 21px; margin: 40px 0 10px; }
+.doc ul { padding-left: 22px; }
+
+footer {
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 14px;
+}
+footer .inner {
+  max-width: 880px; margin: 0 auto; padding: 24px;
+  display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between;
+}
+footer nav { display: flex; gap: 18px; }
+footer a { color: var(--muted); }
+
+@media (max-width: 640px) {
+  .features { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .bar nav { display: none; }
+  .hero { padding-top: 48px; }
+}
